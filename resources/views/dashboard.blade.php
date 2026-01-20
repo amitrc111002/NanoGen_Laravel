@@ -36,7 +36,8 @@
             background: #4b5563;
         }
     </style>
-    <body class="bg-gray-900 text-white min-h-screen flex flex-col font-['Inter']">
+    <body class="bg-transparent text-white min-h-screen flex flex-col font-['Inter']">
+        <x-dynamic-background />
         
         <!-- Header -->
         <header class="flex justify-between items-center p-6 bg-gray-900/50 backdrop-blur-md sticky top-0 z-50 border-b border-gray-800">
@@ -63,7 +64,7 @@
 
         <div class="flex flex-1 overflow-hidden pointer-events-none">
             <!-- Sidebar -->
-            <aside id="sidebar" class="w-72 bg-gray-900 border-r border-gray-800 flex flex-col fixed md:relative h-full transition-transform duration-300 -translate-x-full md:translate-x-0 z-40 pointer-events-auto">
+            <aside id="sidebar" class="w-72 bg-gray-900/40 backdrop-blur-xl border-r border-gray-800 flex flex-col fixed md:relative h-full transition-transform duration-300 -translate-x-full md:translate-x-0 z-40 pointer-events-auto">
                 <div class="p-4 border-b border-gray-800">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-3 w-full p-3 bg-gray-800 hover:bg-gray-750 text-white rounded-xl border border-gray-700 transition shadow-lg group">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform">
@@ -116,7 +117,7 @@
             </aside>
 
             <!-- Main Content Container -->
-            <main class="flex-1 overflow-y-auto bg-gray-900 pointer-events-auto">
+            <main class="flex-1 overflow-y-auto bg-transparent pointer-events-auto">
                 <div class="min-h-full flex flex-col items-center justify-center px-4 py-12 w-full max-w-4xl mx-auto text-center space-y-8">
                     
                     <div class="space-y-4 animate-fade-in-up">

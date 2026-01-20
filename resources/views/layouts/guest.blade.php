@@ -102,6 +102,7 @@
         </style>
     </head>
     <body class="antialiased selection:bg-blue-500/30">
+        <x-dynamic-background />
         <div class="min-h-screen flex items-center justify-center p-4">
             <!-- Increased width to 400px to allow for field padding/gap -->
             <div class="w-[400px] max-w-[calc(100%-1.5rem)] glass-card px-10 py-12 animate-fade-in relative overflow-hidden">

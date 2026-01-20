@@ -24,7 +24,8 @@
             @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         </style>
     </head>
-    <body class="bg-gray-900 text-white min-h-screen flex flex-col font-['Inter']">
+    <body class="bg-transparent text-white min-h-screen flex flex-col font-['Inter']">
+        <x-dynamic-background />
         
         <!-- Header -->
         <header class="flex justify-between items-center p-6 border-b border-gray-800">
@@ -55,11 +56,11 @@
             </nav>
         </header>
 
-        <div class="py-12 bg-gray-900 min-h-screen">
+        <div class="py-12 bg-transparent min-h-screen">
             <div class="max-w-4xl mx-auto px-6 lg:px-8">
                 <a href="{{ route('dashboard') }}" class="text-blue-400 hover:text-blue-300 font-semibold mb-8 inline-block transition">← Back to Dashboard</a>
 
-                <div class="bg-gray-800 rounded-2xl shadow-2xl p-8 md:p-12 border border-gray-700">
+                <div class="bg-gray-800/80 backdrop-blur-lg rounded-2xl shadow-2xl p-8 md:p-12 border border-gray-700">
                     <article class="blog-content max-w-none clearfix">
                         {!! $content !!}
                     </article>
