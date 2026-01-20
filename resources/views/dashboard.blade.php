@@ -57,15 +57,23 @@
 
             <!-- Suggestion Chips -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-2xl text-left text-sm hidden md:grid opacity-80">
-                <button onclick="setTopic('The Future of AI in Healthcare')" class="bg-gray-800/50 hover:bg-gray-800 p-4 rounded-xl border border-gray-700 hover:border-gray-600 transition truncate text-left">
-                    The Future of AI in Healthcare
-                </button>
-                <button onclick="setTopic('Sustainable Living Tips')" class="bg-gray-800/50 hover:bg-gray-800 p-4 rounded-xl border border-gray-700 hover:border-gray-600 transition truncate text-left">
-                    Sustainable Living Tips
-                </button>
-                <button onclick="setTopic('Top 10 Travel Destinations')" class="bg-gray-800/50 hover:bg-gray-800 p-4 rounded-xl border border-gray-700 hover:border-gray-600 transition truncate text-left">
-                    Top 10 Travel Destinations
-                </button>
+                @if(!empty($randomSuggestions))
+                    @foreach($randomSuggestions as $suggestion)
+                        <button onclick="setTopic('{{ addslashes($suggestion) }}')" class="bg-gray-800/50 hover:bg-gray-800 p-4 rounded-xl border border-gray-700 hover:border-gray-600 transition truncate text-left" title="{{ $suggestion }}">
+                            {{ $suggestion }}
+                        </button>
+                    @endforeach
+                @else
+                    <button onclick="setTopic('The Future of AI in Healthcare')" class="bg-gray-800/50 hover:bg-gray-800 p-4 rounded-xl border border-gray-700 hover:border-gray-600 transition truncate text-left">
+                        The Future of AI in Healthcare
+                    </button>
+                    <button onclick="setTopic('Sustainable Living Tips')" class="bg-gray-800/50 hover:bg-gray-800 p-4 rounded-xl border border-gray-700 hover:border-gray-600 transition truncate text-left">
+                        Sustainable Living Tips
+                    </button>
+                    <button onclick="setTopic('Top 10 Travel Destinations')" class="bg-gray-800/50 hover:bg-gray-800 p-4 rounded-xl border border-gray-700 hover:border-gray-600 transition truncate text-left">
+                        Top 10 Travel Destinations
+                    </button>
+                @endif
             </div>
 
             <!-- Input Form -->
