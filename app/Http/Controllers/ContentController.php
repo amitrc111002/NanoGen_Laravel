@@ -136,6 +136,13 @@ class ContentController extends Controller
                 }
             }
 
+            // Save to database
+            \App\Models\Post::create([
+                'user_id' => auth()->id(),
+                'topic' => $topic,
+                'content' => $content,
+            ]);
+
             return view('post', [
                 'topic' => $topic,
                 'content' => $content,

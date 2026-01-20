@@ -72,7 +72,8 @@ class HomeController extends Controller
 
         return view('dashboard', [
             'randomMessage' => Arr::random($this->messages),
-            'randomSuggestions' => $suggestions
+            'randomSuggestions' => $suggestions,
+            'pastPosts' => auth()->user()->posts()->latest()->take(10)->get()
         ]);
     }    
 }
